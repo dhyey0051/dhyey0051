@@ -1,16 +1,35 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**dhyey0051/dhyey0051** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<h3><code>dhyey0051@github ~ $ whoami</code></h3>
 
-Here are some ideas to get you started:
+<table>
+<tr>
+<td width="42%" valign="top"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/portrait?username=dhyey0051&theme=github-dark&style=terminal&mode=light" />
+  <img src="https://www.gitskins.com/api/section/portrait?username=dhyey0051&theme=github-dark&style=terminal&mode=dark" width="100%" alt="dhyey0051 portrait" />
+</picture></td>
+<td width="58%" valign="top"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/wordmark?username=dhyey0051&theme=github-dark&style=terminal&label=Crises+Crown&mode=light" />
+  <img src="https://www.gitskins.com/api/section/wordmark?username=dhyey0051&theme=github-dark&style=terminal&label=Crises+Crown&mode=dark" width="100%" alt="dhyey0051 wordmark" />
+</picture></td>
+</tr>
+</table>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p><b>Backend or systems engineer</b></p>
+
+<p><a href="https://github.com/dhyey0051">GitHub</a></p>
+
+</div>
+
+<div align="center">
+
+<h3><code>dhyey0051@github ~ $ ./contributions.sh</code></h3>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=dhyey0051&theme=github-dark&style=terminal&mode=light" />
+  <img src="https://www.gitskins.com/api/section/heatmap?username=dhyey0051&theme=github-dark&style=terminal&mode=dark" width="100%" alt="dhyey0051 heatmap" />
+</picture>
+
+</div>
+
+<p align="center"><sub>Crises Crown · Profile generated with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub></p>
