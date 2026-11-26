@@ -1,0 +1,192 @@
+/* ==========================================================================
+   SUPPORTING CHARACTERS — 4 ART CARDS + 2 TYPOGRAPHIC MONOGRAM CARDS
+   ========================================================================== */
+
+.cast {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cast__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cast__lead {
+  margin-top: 0.35rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.cast__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .cast__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .cast__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.cast__card {
+  position: relative;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cast__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+  }
+}
+
+.cast__card--monogram {
+  background: linear-gradient(150deg, #161124 0%, #0b0a12 72%, #050507 100%);
+}
+
+.cast__backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  filter: grayscale(0.8);
+  pointer-events: none;
+}
+
+.cast__card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  height: 100%;
+}
+
+.cast__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cast__role {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--sunset-amber);
+  text-transform: uppercase;
+}
+
+.cast__initials {
+  font-size: 0.625rem;
+  color: var(--ink-mute);
+}
+
+.cast__media {
+  display: flex;
+  justify-content: center;
+}
+
+.cast__monogram-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 16 / 9;
+  max-width: 256px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(204, 70, 160, 0.18), transparent 65%),
+    rgba(6, 5, 10, 0.86);
+  border: 1px dashed var(--line-strong);
+}
+
+.cast__monogram-letters {
+  font-size: 3.4rem;
+  line-height: 0.88;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+}
+
+.cast__monogram-note {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cast__name {
+  font-size: 1.55rem;
+  line-height: 0.94;
+  color: var(--cream);
+}
+
+.cast__bio {
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.cast__toggle {
+  margin-top: auto;
+  align-self: flex-start;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.cast__toggle:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.cast__detail {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cast__quote {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.cast__source {
+  font-size: 0.5rem;
+  color: var(--ink-mute);
+}

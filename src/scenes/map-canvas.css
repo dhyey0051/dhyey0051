@@ -1,0 +1,46 @@
+.map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #000;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.map-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.map-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .map-canvas {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+.map-canvas__hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.map-canvas__hint-line {
+  width: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 -4px 0 rgba(255, 255, 255, 0.28), 0 4px 0 rgba(255, 255, 255, 0.28);
+}

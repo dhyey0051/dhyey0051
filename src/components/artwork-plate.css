@@ -1,0 +1,200 @@
+/* ==========================================================================
+   SHARED ARCHIVAL ARTWORK TREATMENTS
+   Mounted plates, deckle stamps, mosaic tiles, ghost backdrops, native lightbox
+   ========================================================================== */
+
+.art-plate {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 100%;
+  margin: 0;
+}
+
+.art-plate--plate {
+  padding: 0.85rem;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+  box-shadow: 4px 4px 0 0 rgba(255, 241, 220, 0.08);
+}
+
+.art-plate--stamp {
+  padding: 0.55rem 0.55rem 0.75rem;
+  background: var(--g-850);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.art-plate--tile {
+  padding: 0;
+  background: var(--g-950);
+  border: 1px solid var(--line-faint);
+}
+
+.art-plate__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+
+.art-plate__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid var(--line-faint);
+  margin-inline: auto;
+}
+
+.art-plate__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .art-plate__btn:hover .art-plate__media img {
+    transform: scale(1.03);
+  }
+}
+
+.art-plate__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.art-plate__title {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.art-plate__credit {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.art-plate__zoom {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--sunset-amber);
+  text-transform: uppercase;
+}
+
+/* ─── Ghost backdrop (Treatment D) ──────────────────────────────────────── */
+
+.ghost-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ghost-backdrop__img {
+  position: absolute;
+  inset: -4%;
+  background-position: center;
+  background-size: cover;
+  filter: grayscale(0.85) contrast(1.12) brightness(0.95);
+  mix-blend-mode: luminosity;
+}
+
+.ghost-backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.68) 45%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(12, 13, 27, 0.35), rgba(0, 0, 0, 0.85));
+}
+
+/* ─── Native lightbox ───────────────────────────────────────────────────── */
+
+.art-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgba(5, 5, 8, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.art-lightbox__panel {
+  width: min(100%, 34rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--g-900);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.art-lightbox__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.art-lightbox__close {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+}
+
+.art-lightbox__close:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.art-lightbox__stage {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--black);
+  border: 1px solid var(--line-faint);
+}
+
+.art-lightbox__stage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+.art-lightbox__title {
+  color: var(--cream);
+}
+
+.art-lightbox__desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.art-lightbox__meta {
+  font-size: 0.625rem;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}

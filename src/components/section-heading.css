@@ -1,0 +1,107 @@
+/* ==========================================================================
+   SECTION MASTHEAD
+   ========================================================================== */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.masthead__meta {
+  display: block;
+}
+
+.masthead__index {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.masthead__index b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.masthead__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.masthead__kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.masthead__title {
+  font-size: clamp(2.5rem, 9.4vw, 7.4rem);
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.masthead__aside {
+  max-width: 40ch;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-mute);
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .masthead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .masthead__aside {
+    justify-self: end;
+    text-align: right;
+    padding-bottom: 0.4rem;
+  }
+}
+
+/* ─── Light ground variant ──────────────────────────────────────────────── */
+
+.masthead--light {
+  border-bottom-color: var(--line-on-light);
+}
+
+.masthead--light .masthead__index b {
+  color: var(--black);
+}
+
+.masthead--light .masthead__kicker {
+  color: var(--g-500);
+}
+
+.masthead--light .masthead__kicker::before {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.masthead--light .masthead__aside {
+  color: var(--g-500);
+}

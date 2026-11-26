@@ -1,0 +1,537 @@
+/* ==========================================================================
+   SECTION 01 — HERO
+   The first screen fills the viewport alone. Layers back to front:
+   WebGL stage → scrim → typographic stack → marquee band.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black);
+}
+
+@supports (height: 100dvh) {
+  .hero {
+    min-height: 100dvh;
+  }
+}
+
+/* ─── Stage ─────────────────────────────────────────────────────────────── */
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1100ms var(--ease-out);
+}
+
+.hero__stage.is-in {
+  opacity: 1;
+}
+
+/* Scrim: preserves ≥7:1 contrast for cream typography over sunset WebGL. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(7, 6, 13, 0.74) 0%,
+      rgba(7, 6, 13, 0.28) 28%,
+      rgba(7, 6, 13, 0.14) 48%,
+      rgba(7, 6, 13, 0.56) 72%,
+      rgba(0, 0, 0, 0.94) 100%
+    ),
+    radial-gradient(ellipse 85% 60% at 22% 72%, rgba(5, 5, 10, 0.68), transparent 72%);
+  pointer-events: none;
+}
+
+.hero__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ─── Inner grid ────────────────────────────────────────────────────────── */
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vh, 2rem);
+  width: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding: clamp(4.5rem, 12vh, 6.5rem) var(--gutter) clamp(1rem, 2.5vh, 1.75rem);
+}
+
+/* ─── Top meta ──────────────────────────────────────────────────────────── */
+
+.hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 700ms var(--ease-out) 120ms,
+    transform 700ms var(--ease-out) 120ms;
+}
+
+.hero__top.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g-100);
+}
+
+.hero__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--sunset-amber);
+  border-radius: 50%;
+  animation: heroDot 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes heroDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+
+.hero__issue {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  white-space: nowrap;
+}
+
+/* ─── Title ─────────────────────────────────────────────────────────────── */
+
+.hero__center {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.6vh, 1.1rem);
+  min-width: 0;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.1rem, 0.6vh, 0.35rem);
+  min-width: 0;
+}
+
+.hero__mega {
+  display: block;
+  font-size: clamp(3.4rem, 21.5vw, 17.5rem);
+  line-height: 0.76;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.58),
+    0 24px 60px rgba(0, 0, 0, 0.68);
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+.hero__mega .line-mask {
+  padding-block: 0;
+}
+
+.hero__outline-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.hero__rule {
+  flex: 0 0 auto;
+  width: clamp(1.5rem, 6vw, 5rem);
+  height: 2px;
+  background: var(--cream);
+  opacity: 0.75;
+}
+
+.hero__spectral {
+  width: min(240px, 52vw);
+  height: 2px;
+  background: var(--sunset-ramp);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out) 580ms;
+}
+
+.hero__spectral.is-in {
+  transform: scaleX(1);
+}
+
+.hero__outline {
+  display: block;
+  font-size: clamp(1.5rem, 8.4vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+.hero__outline .line-mask {
+  padding-block: 0;
+}
+
+.hero__subline {
+  font-family: var(--font-mono);
+  font-size: clamp(0.5625rem, 1.35vw, 0.75rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--g-200);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 640ms var(--ease-out) 700ms,
+    transform 640ms var(--ease-out) 700ms;
+}
+
+.hero__subline.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Bottom deck ───────────────────────────────────────────────────────── */
+
+.hero__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.1rem, 2.6vh, 1.75rem);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 800ms var(--ease-out) 820ms,
+    transform 800ms var(--ease-out) 820ms;
+}
+
+.hero__bottom.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__deck {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 34rem;
+}
+
+.hero__tagline {
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--g-100);
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.35rem;
+}
+
+.btn--hero {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  background: var(--cream);
+  color: var(--black);
+  border-color: var(--cream);
+  box-shadow: 5px 5px 0 0 rgba(255, 169, 72, 0.34);
+}
+
+.btn--hero .btn__arrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--hero:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 rgba(255, 169, 72, 0.44);
+  }
+  .btn--hero:hover .btn__arrow {
+    transform: translateY(3px);
+  }
+  .btn--hero:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 rgba(255, 169, 72, 0.3);
+  }
+}
+
+.hero__secondary {
+  color: var(--g-200);
+}
+
+/* ─── Stats strip ───────────────────────────────────────────────────────── */
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem clamp(1.25rem, 4vw, 2.75rem);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 241, 220, 0.16);
+}
+
+.hero__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--g-300);
+}
+
+.hero__coords {
+  margin-left: auto;
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  color: var(--g-300);
+}
+
+/* ─── Scroll indicator ──────────────────────────────────────────────────── */
+
+.hero__scroll {
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+@media (min-width: 900px) and (min-height: 680px) {
+  .hero__coords {
+    padding-right: 2.75rem;
+  }
+
+  .hero__scroll {
+    display: flex;
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(1rem, 2.5vh, 1.75rem);
+    flex-direction: column-reverse;
+    gap: 0.6rem;
+  }
+}
+
+.hero__scroll-word {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  writing-mode: vertical-rl;
+}
+
+.hero__scroll-track {
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.hero__scroll-thumb {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--white);
+  animation: heroScrollThumb 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes heroScrollThumb {
+  0% {
+    transform: translateY(-18px);
+  }
+  60%,
+  100% {
+    transform: translateY(56px);
+  }
+}
+
+/* ─── Marquee band pinned to the hero floor ─────────────────────────────── */
+
+.hero > .marquee {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+}
+
+/* ─── Tablet ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .hero__inner {
+    padding-top: clamp(4.25rem, 10vh, 5.5rem);
+    justify-content: flex-start;
+    gap: clamp(1.5rem, 5vh, 2.5rem);
+  }
+
+  .hero__center {
+    margin-top: auto;
+  }
+
+  .hero__bottom {
+    margin-top: auto;
+  }
+
+  .hero__stats {
+    gap: clamp(1rem, 5vw, 2rem);
+  }
+}
+
+/* ─── Phone ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .hero__inner {
+    padding-bottom: 0.85rem;
+    gap: 1.25rem;
+  }
+
+  .hero__kicker {
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero__issue {
+    display: none;
+  }
+
+  .hero__mega {
+    font-size: clamp(3rem, 20.5vw, 6rem);
+  }
+
+  .hero__outline {
+    font-size: clamp(1.35rem, 8.6vw, 3rem);
+  }
+
+  .hero__rule {
+    width: 1.25rem;
+  }
+
+  .hero__tagline {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+
+  .hero__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .btn--hero {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero__secondary {
+    justify-content: center;
+    min-height: 2.75rem;
+    font-size: 0.625rem;
+  }
+
+  .hero__secondary::after {
+    bottom: 0.55rem;
+  }
+
+  .hero__stat-value {
+    font-size: 1.25rem;
+  }
+
+  .hero__stat-label {
+    font-size: 0.5rem;
+  }
+
+  .hero__coords {
+    display: none;
+  }
+}
+
+/* Short landscape phones: drop the tagline so the title and CTA survive. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero__tagline {
+    display: none;
+  }
+  .hero__stats {
+    display: none;
+  }
+  .hero__inner {
+    padding-top: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__stage {
+    opacity: 1;
+    transition: none;
+  }
+  .hero__top,
+  .hero__subline,
+  .hero__bottom,
+  .hero__spectral {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero__dot,
+  .hero__scroll-thumb {
+    animation: none;
+  }
+}

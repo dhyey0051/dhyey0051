@@ -1,0 +1,34 @@
+
+### 390x844  clientW=390 scrollW=404  over=14
+  d12 <circle class="[object SVGAnimatedString]"> L-20.4 R248.9 W269.3 ov=visible
+  d12 <circle class="[object SVGAnimatedString]"> L150.1 R419.4 W269.3 ov=visible
+  d10 <span class="timeline__legend-dot timeline__legend-dot--solid"> L-14 R-7 W7 ov=visible
+  d10 <article class="tl-row__card"> L102 R404 W302 ov=visible
+  d10 <article class="tl-row__card"> L102 R404 W302 ov=visible
+  d9 <span class="marquee__word"> L-46.2 R17.2 W63.5 ov=visible
+  d9 <span class="marquee__word"> L284.9 R506.2 W221.3 ov=visible
+  d9 <span class="marquee__sep"> L518.2 R526 W7.8 ov=visible
+  d9 <span class="marquee__word"> L538 R663.6 W125.5 ov=visible
+  d9 <span class="marquee__sep"> L675.6 R683.4 W7.8 ov=visible
+  d9 <span class="marquee__word"> L695.4 R758.9 W63.5 ov=visible
+  d9 <span class="marquee__sep"> L770.9 R778.7 W7.8 ov=visible
+  d9 <span class="marquee__word"> L790.7 R847.2 W56.5 ov=visible
+  d9 <span class="marquee__sep"> L859.2 R867 W7.8 ov=visible
+
+### 320x640  clientW=320 scrollW=334  over=14
+  d12 <circle class="[object SVGAnimatedString]"> L-12.6 R203.1 W215.7 ov=visible
+  d12 <circle class="[object SVGAnimatedString]"> L124 R339.8 W215.7 ov=visible
+  d10 <span class="timeline__legend-dot timeline__legend-dot--solid"> L-14 R-7 W7 ov=visible
+  d10 <article class="tl-row__card"> L102 R334 W232 ov=visible
+  d10 <article class="tl-row__card"> L102 R334 W232 ov=visible
+  d9 <span class="marquee__word"> L-49.6 R13.8 W63.5 ov=visible
+  d9 <span class="marquee__word"> L281.5 R502.8 W221.3 ov=visible
+  d9 <span class="marquee__sep"> L514.8 R522.6 W7.8 ov=visible
+  d9 <span class="marquee__word"> L534.6 R660.1 W125.5 ov=visible
+  d9 <span class="marquee__sep"> L672.1 R680 W7.8 ov=visible
+  d9 <span class="marquee__word"> L692 R755.4 W63.5 ov=visible
+  d9 <span class="marquee__sep"> L767.4 R775.3 W7.8 ov=visible
+  d9 <span class="marquee__word"> L787.3 R843.8 W56.5 ov=visible
+  d9 <span class="marquee__sep"> L855.8 R863.6 W7.8 ov=visible
+
+### 768x1024  clientW=768 scrollW=768  over=0

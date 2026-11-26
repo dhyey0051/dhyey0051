@@ -1,0 +1,4 @@
+NO-WEBGL: heroCanvas=1 heroFallback=1 mapCanvas=0 mapFallback=0
+  fallback note: "Your device could not start the 3D scene. Everything on this page stil"
+HERO CANVAS: {"w":1440,"h":900,"nonBlackPct":0,"huePct":0}
+MAP CANVAS: {"w":674,"h":573,"nonBlackPct":0,"huePct":0}

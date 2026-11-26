@@ -1,0 +1,397 @@
+/* ==========================================================================
+   NAVIGATION
+   A hairline bar that solidifies on scroll, an inline desk row, and one
+   full-screen index for small screens.
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  transition:
+    background-color 320ms var(--ease-out),
+    backdrop-filter 320ms var(--ease-out),
+    border-color 320ms var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.nav--solid {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-bottom-color: var(--line);
+}
+
+.nav--open {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 3.75rem;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 960px) {
+  .nav__bar {
+    height: 4.25rem;
+  }
+}
+
+/* ─── Wordmark ──────────────────────────────────────────────────────────── */
+
+.nav__mark {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding-block: 0.5rem;
+}
+
+.nav__mark-top {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.nav__mark-sub {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__mark:hover .nav__mark-sub {
+    color: var(--white);
+  }
+}
+
+/* ─── Desktop links ─────────────────────────────────────────────────────── */
+
+.nav__links {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 0.05rem;
+  }
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.55rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.nav__link-index {
+  font-size: 0.5rem;
+  color: var(--g-500);
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  right: 0.45rem;
+  bottom: 0.3rem;
+  height: 1px;
+  background: var(--sunset-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    color: var(--cream);
+  }
+  .nav__link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav__link.is-active {
+  color: var(--cream);
+}
+
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__link.is-active .nav__link-index {
+  color: var(--sunset-amber);
+}
+
+/* ─── Right cluster ─────────────────────────────────────────────────────── */
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.nav__active {
+  display: none;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-300);
+}
+
+@media (min-width: 620px) {
+  .nav__active {
+    display: inline-flex;
+  }
+}
+
+.nav__active-index {
+  color: var(--white);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__active-label {
+  max-width: 8ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Menu toggle ───────────────────────────────────────────────────────── */
+
+.nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  color: var(--white);
+}
+
+.nav__toggle-text {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1180px) {
+  .nav__toggle-text {
+    display: none;
+  }
+}
+
+.nav__toggle-glyph {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 12px;
+}
+
+.nav__toggle-glyph i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform var(--t-base) var(--ease-drawer), width var(--t-base) var(--ease-out);
+}
+
+.nav__toggle-glyph i:first-child {
+  top: 0;
+}
+
+.nav__toggle-glyph i:last-child {
+  bottom: 0;
+  width: 70%;
+}
+
+.nav__toggle-glyph.is-open i:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav__toggle-glyph.is-open i:last-child {
+  width: 100%;
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.nav__toggle:hover .nav__toggle-glyph i:last-child {
+  width: 100%;
+}
+
+/* ==========================================================================
+   FULL-SCREEN INDEX
+   ========================================================================== */
+
+.nav-index {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  background: var(--black);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 620ms var(--ease-drawer);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nav-index.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.nav-index__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: var(--wrap-max);
+  margin-inline: auto;
+  padding: calc(3.75rem + 2.5rem) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.nav-index__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-index__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.nav-index__list li {
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.nav-index.is-open .nav-index__list li {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(90ms + var(--i) * 48ms);
+}
+
+.nav-index__link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.85rem, 3vw, 1.5rem);
+  min-height: 3.75rem;
+  padding-block: clamp(0.6rem, 1.8vh, 1rem);
+  color: var(--g-200);
+  transition: color var(--t-fast) var(--ease-out), padding-left var(--t-base) var(--ease-out);
+}
+
+.nav-index__num {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--g-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-index__word {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 10vw, 3.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.nav-index__arrow {
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.nav-index__link.is-active {
+  color: var(--white);
+}
+
+.nav-index__link.is-active .nav-index__num {
+  color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-index__link:hover {
+    color: var(--white);
+    padding-left: 0.5rem;
+  }
+  .nav-index__link:hover .nav-index__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nav-index__foot {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--g-400);
+  max-width: 42ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-index {
+    transition: opacity 180ms linear;
+    clip-path: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .nav-index.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-index__list li {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

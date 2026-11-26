@@ -1,0 +1,482 @@
+/* ==========================================================================
+   SECTION 06 — HYPE & ARRIVAL METER
+   High-contrast dark ink on warm cream paper surface
+   ========================================================================== */
+
+.hype {
+  background: var(--g-025);
+  color: #0c0d1b;
+  border-block: 2px solid #0c0d1b;
+}
+
+.hype .masthead {
+  border-bottom-color: var(--line-on-light);
+}
+
+.hype .masthead__index b {
+  color: #0c0d1b;
+}
+
+.hype .masthead__kicker,
+.hype .masthead__aside {
+  color: #3e3a46;
+}
+
+.hype .masthead__kicker::before {
+  background: rgba(12, 13, 27, 0.45);
+}
+
+.hype .masthead__title {
+  color: #0c0d1b;
+}
+
+.hype__saved {
+  margin-top: 0.75rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4b4652;
+}
+
+.hype__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .hype__layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+/* ─── Dial column ───────────────────────────────────────────────────────── */
+
+.hype__dialcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hype__dialcol.is-shaking .hype__figure {
+  animation: hypeShake 340ms var(--ease-out);
+}
+
+@keyframes hypeShake {
+  0% { transform: translateX(0); }
+  18% { transform: translateX(-4px); }
+  38% { transform: translateX(3px); }
+  58% { transform: translateX(-2px); }
+  78% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+.hype__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 23rem;
+}
+
+.hype__dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hype__dial-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hype__needle {
+  transition: transform 620ms var(--ease-out);
+  will-change: transform;
+}
+
+.hype__dial.is-max .hype__needle {
+  filter: drop-shadow(0 0 6px rgba(204, 70, 160, 0.55));
+}
+
+.hype__dial-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding-top: 2.2rem;
+  pointer-events: none;
+}
+
+.hype__value {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10vw, 5.2rem);
+  line-height: 0.8;
+  color: #0c0d1b;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.hype__unit {
+  font-size: 0.5625rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #4b4652;
+}
+
+.hype__dial.is-max .hype__value {
+  color: #813dbb;
+  animation: hypePulse 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes hypePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.hype__dial-caption {
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4b4652;
+}
+
+/* ─── Controls ──────────────────────────────────────────────────────────── */
+
+.hype__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 23rem;
+}
+
+.hype__cta {
+  --btn-bg: #0c0d1b;
+  --btn-fg: #fff1dc;
+  --btn-edge: #0c0d1b;
+  --btn-shadow: rgba(12, 13, 27, 0.25);
+  width: 100%;
+  min-height: 3.5rem;
+  justify-content: space-between;
+  padding-inline: 1.35rem;
+  font-size: 0.75rem;
+}
+
+.hype__cta-plus {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgba(255, 241, 220, 0.5);
+  font-size: 0.875rem;
+  line-height: 1;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hype__cta:hover .hype__cta-plus {
+    transform: rotate(90deg);
+    background: rgba(255, 169, 72, 0.2);
+  }
+}
+
+.hype__cta:active .hype__cta-plus {
+  transform: scale(0.9);
+}
+
+.hype__hint {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4b4652;
+  text-align: center;
+}
+
+.hype__reset {
+  color: #3e3a46;
+  font-size: 0.5625rem;
+}
+
+.hype__reset::after {
+  background: #3e3a46;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hype__reset:hover {
+    color: #0c0d1b;
+  }
+}
+
+/* ─── Counters ──────────────────────────────────────────────────────────── */
+
+.hype__counters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hype__counters-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #0c0d1b;
+}
+
+.hype .hype__counters-head .label {
+  color: #3e3a46;
+}
+
+.hype__presses {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3e3a46;
+  font-variant-numeric: tabular-nums;
+}
+
+.hype__counter-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(12, 13, 27, 0.14);
+}
+
+.hype__counter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid rgba(12, 13, 27, 0.14);
+}
+
+.hype__counter-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hype__counter-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #151520;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hype__counter-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+  line-height: 0.9;
+  color: #0c0d1b;
+  font-variant-numeric: tabular-nums;
+  transition: transform 200ms var(--ease-out);
+  transform-origin: right center;
+}
+
+.hype__counter-value.is-bump {
+  transform: scale(1.12);
+}
+
+.hype__counter-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hype__counter-inc {
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  color: #3e3a46;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid rgba(12, 13, 27, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.hype__counter-caption {
+  font-size: 0.6875rem;
+  color: #4b4652;
+  text-align: right;
+}
+
+/* ─── Progress bar ──────────────────────────────────────────────────────── */
+
+.hype__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.hype__progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hype .hype__progress-head .label {
+  color: #3e3a46;
+}
+
+.hype__progress-head .mono {
+  font-size: 0.625rem;
+  color: #0c0d1b;
+  font-variant-numeric: tabular-nums;
+}
+
+.hype__progress-track {
+  position: relative;
+  height: 14px;
+  background: rgba(12, 13, 27, 0.12);
+  border: 1px solid rgba(12, 13, 27, 0.24);
+  overflow: hidden;
+}
+
+.hype__progress-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: #0c0d1b;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 620ms var(--ease-out);
+}
+
+.hype__progress-fill[data-max="true"] {
+  background: var(--sunset-ramp);
+}
+
+.hype__progress-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 241, 220, 0.7);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.hype__milestone {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  color: #4b4652;
+  text-transform: uppercase;
+}
+
+/* ─── Celebration overlay ───────────────────────────────────────────────── */
+
+.hype-celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-celebration);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgba(7, 6, 13, 0.94);
+  animation: celebrateIn 320ms var(--ease-out);
+}
+
+@keyframes celebrateIn {
+  from { opacity: 0; }
+}
+
+.hype-celebrate__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.hype-celebrate__shard {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--sunset-amber);
+  transform: rotate(var(--angle)) translateY(0);
+  animation: shardBurst 1.5s var(--ease-out) var(--delay) both;
+}
+
+@keyframes shardBurst {
+  0% { transform: rotate(var(--angle)) translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateY(calc(var(--dist) * -1)) scale(0.2); opacity: 0; }
+}
+
+.hype-celebrate__panel {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 42rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--black);
+  border: 2px solid var(--cream);
+  color: var(--cream);
+  animation: celebratePanel 520ms var(--ease-out);
+}
+
+@keyframes celebratePanel {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+}
+
+.hype-celebrate__kicker {
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sunset-amber);
+}
+
+.hype-celebrate__title {
+  font-size: clamp(2.25rem, 8.5vw, 4.75rem);
+  line-height: 0.86;
+  color: var(--cream);
+}
+
+.hype-celebrate__body {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--g-100);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.hype-celebrate__close {
+  margin-top: 0.5rem;
+  min-height: 2.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hype__needle,
+  .hype__progress-fill,
+  .hype__counter-value {
+    transition: none;
+  }
+  .hype__dialcol.is-shaking .hype__figure,
+  .hype__dial.is-max .hype__value,
+  .hype-celebrate,
+  .hype-celebrate__panel {
+    animation: none;
+  }
+  .hype-celebrate__shard {
+    display: none;
+  }
+}

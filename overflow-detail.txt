@@ -1,0 +1,7 @@
+{"sel":"#timeline","l":0,"r":390,"w":390,"pad":"0px","mar":"0px","disp":"block","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"390px"}
+{"sel":"#timeline > .wrap","l":0,"r":390,"w":390,"pad":"18px","mar":"0px","disp":"block","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"390px"}
+{"sel":"#timeline .timeline__list","l":18,"r":372,"w":354,"pad":"0px","mar":"0px","disp":"flex","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"354px"}
+{"sel":"#timeline .tl-row","l":18,"r":372,"w":354,"pad":"0px","mar":"0px","disp":"grid","gtc":"36px 302px","ov":"visible","box":"border-box","minW":"auto","wCss":"354px"}
+{"sel":"#timeline .tl-row__card-wrap","l":38,"r":340,"w":302,"pad":"0px","mar":"0px","disp":"block","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"302px"}
+{"sel":"#timeline .tl-row__card","l":38,"r":340,"w":302,"pad":"15.2px","mar":"0px","disp":"flex","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"302px"}
+{"sel":"#timeline .timeline__legend","l":-14,"r":307.7,"w":321.7,"pad":"0px","mar":"0px","disp":"flex","gtc":"none","ov":"visible","box":"border-box","minW":"0px","wCss":"321.734px"}

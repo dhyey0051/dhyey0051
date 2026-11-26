@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-11-25T14:19:18.395Z",
+  "note": "Every file is an official Rockstar gallery thumbnail at its native size (256x144, one at 192x144). Never displayed larger than native.",
+  "files": [
+    {
+      "path": "/art/art-no-logo.avif",
+      "bytes": 10826
+    },
+    {
+      "path": "/art/char-boobie.avif",
+      "bytes": 11825
+    },
+    {
+      "path": "/art/char-cal-hampton.avif",
+      "bytes": 10538
+    },
+    {
+      "path": "/art/char-jason-lucia-rooftop.avif",
+      "bytes": 11529
+    },
+    {
+      "path": "/art/char-jason-lucia.avif",
+      "bytes": 10819
+    },
+    {
+      "path": "/art/cover-landscape.avif",
+      "bytes": 19196
+    },
+    {
+      "path": "/art/logo.avif",
+      "bytes": 4642
+    },
+    {
+      "path": "/art/postcard-ambrosia.avif",
+      "bytes": 6714
+    },
+    {
+      "path": "/art/postcard-grassrivers.avif",
+      "bytes": 6887
+    },
+    {
+      "path": "/art/postcard-leonida-keys.avif",
+      "bytes": 8106
+    },
+    {
+      "path": "/art/postcard-mount-kalaga.avif",
+      "bytes": 7548
+    },
+    {
+      "path": "/art/postcard-port-gellhorn.avif",
+      "bytes": 6346
+    },
+    {
+      "path": "/art/postcard-vice-city.avif",
+      "bytes": 6265
+    },
+    {
+      "path": "/art/region-ambrosia.avif",
+      "bytes": 7854
+    },
+    {
+      "path": "/art/region-grassrivers.avif",
+      "bytes": 6565
+    },
+    {
+      "path": "/art/region-leonida-keys.avif",
+      "bytes": 7150
+    },
+    {
+      "path": "/art/region-mount-kalaga.avif",
+      "bytes": 11682
+    },
+    {
+      "path": "/art/region-port-gellhorn.avif",
+      "bytes": 8630
+    },
+    {
+      "path": "/art/region-vice-city.avif",
+      "bytes": 7310
+    },
+    {
+      "path": "/art/shard-alligator.avif",
+      "bytes": 13059
+    },
+    {
+      "path": "/art/shard-bike.avif",
+      "bytes": 13597
+    },
+    {
+      "path": "/art/shard-boat.avif",
+      "bytes": 12118
+    },
+    {
+      "path": "/art/shard-boobie.avif",
+      "bytes": 14782
+    },
+    {
+      "path": "/art/shard-car.avif",
+      "bytes": 13777
+    },
+    {
+      "path": "/art/shard-girl.avif",
+      "bytes": 14361
+    },
+    {
+      "path": "/art/shard-helicopter.avif",
+      "bytes": 10764
+    },
+    {
+      "path": "/art/shard-raul.avif",
+      "bytes": 11878
+    },
+    {
+      "path": "/art/sky-16-9.avif",
+      "bytes": 6442
+    },
+    {
+      "path": "/art/sky-9-16.avif",
+      "bytes": 5158
+    },
+    {
+      "path": "/art/sky-gradient.avif",
+      "bytes": 1238
+    }
+  ]
+}

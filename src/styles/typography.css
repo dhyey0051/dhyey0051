@@ -1,0 +1,188 @@
+/* ==========================================================================
+   LEONIDA — TYPOGRAPHY
+   Anton for display, Inter for reading, Space Mono for machine labels.
+   ========================================================================== */
+
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+/* ─── Display ─────────────────────────────────────────────────────────────
+   Anton is a single weight condensed grotesque. Tracking is tightened and
+   leading is sub-1 to get the stacked poster look. */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-display);
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+.display--mega {
+  font-size: var(--fs-mega);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+}
+
+.display--xl {
+  font-size: var(--fs-xl);
+  line-height: 0.84;
+}
+
+.display--lg {
+  font-size: var(--fs-lg);
+  line-height: 0.88;
+}
+
+.display--md {
+  font-size: var(--fs-md);
+  line-height: 0.94;
+}
+
+/* Outlined variant for depth layers and secondary statements */
+.display--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 241, 220, 0.62);
+}
+
+.display--outline-strong {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 241, 220, 0.88);
+}
+
+.display--sunset-fill {
+  background: var(--sunset-ramp);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display--dim {
+  color: var(--g-500);
+}
+
+/* ─── Headings (semantic) ───────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.h-section {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--fs-lg);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+.h-sub {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+
+/* ─── Body copy ─────────────────────────────────────────────────────────── */
+
+.prose {
+  max-width: 62ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.prose--tight {
+  max-width: 48ch;
+}
+
+.prose--wide {
+  max-width: 74ch;
+}
+
+.prose strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.9vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+/* ─── Labels ────────────────────────────────────────────────────────────── */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-kicker);
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.label--bright {
+  color: var(--cream);
+}
+
+.label--dark {
+  color: var(--g-400);
+}
+
+/* ─── Numerals ──────────────────────────────────────────────────────────── */
+
+.numeric {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+}
+
+.numeric--xl {
+  font-size: clamp(3.5rem, 12vw, 9rem);
+}
+
+.numeric--lg {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.numeric--md {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* ─── Masked line reveal ──────────────────────────────────────────────────
+   Each line sits in an overflow-hidden box; its inner span starts below and
+   rises. Used by the <SplitLines> component. */
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+}
+
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Reduced-motion: nothing stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

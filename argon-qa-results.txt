@@ -1,0 +1,42 @@
+=== 1. MULTI-VIEWPORT SWEEP ===
+  1920x1080: clientW=1920 worstScrollW=1920 over=0 totalH=20096
+    images: total=41 broken=0 oversized=0
+  1440x900: clientW=1440 worstScrollW=1440 over=0 totalH=19543
+    images: total=41 broken=0 oversized=0
+  1024x768: clientW=1024 worstScrollW=1024 over=0 totalH=20605
+    images: total=41 broken=0 oversized=0
+  768x1024: clientW=768 worstScrollW=768 over=0 totalH=24863
+    images: total=41 broken=0 oversized=0
+  390x844: clientW=390 worstScrollW=390 over=0 totalH=28236
+    images: total=41 broken=0 oversized=0
+  360x800: clientW=360 worstScrollW=360 over=0 totalH=28811
+    images: total=41 broken=0 oversized=0
+
+=== 2. 3D, INTERACTIONS & SECTION SCREENSHOTS (1440x900) ===
+  stale copy check: {"hasEditablePlaceholder":false,"hasNoOfficialClaim":false,"hasNotOutYet":false}
+  Hero 3D canvas: {"found":true,"w":1440,"h":900,"nonBlackPct":97.5,"huePct":53.7}
+  Leonida Map 3D canvas: {"found":true,"w":666,"h":567,"nonBlackPct":98.7,"huePct":8.2}
+  Explorer tab click -> LEONIDA KEYS
+  Postcard click -> GRASSRIVERS
+  Supporting cast expand count: 1
+  Supercar 3D canvas: {"found":true,"w":657,"h":411,"nonBlackPct":97.5,"huePct":20.3}
+  Supercar doors toggle: true -> false | preset: Vice City wedge profile inspired by cover sha
+  Lightbox opened: 1
+  Dispatch articles count: 6
+  Dispatch modal pager: "THE DARKEST SIDE OF THE SUNN" -> "SIX STATES OF MIND: A FIELD "
+  Hype meter: start=000 after2=025 reload=025
+  Hype max clamp: val=100 celebration=1
+  Quiz 10/10 result: "VICE CITY ARCHIVIST" (10 / 10) postcardImg=1
+  Fan note saved: "Cruising the Keys highway past dusk."
+
+=== 3. MOBILE MENU & LAYOUT (390x844) ===
+  Mobile menu open=1 links=9
+  Mobile menu nav scrollY=10321
+
+=== 4. REDUCED MOTION & NO-WEBGL FALLBACK ===
+  Reduced motion hiddenNodes=0 marqueeAnim=none
+  No-WebGL check: canvases=0 fallbacks=3
+
+=== SUMMARY ===
+ALL CHECKS PASSED WITH ZERO ISSUES.
+TOTAL UNIQUE ISSUES: 0

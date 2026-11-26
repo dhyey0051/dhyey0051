@@ -1,0 +1,17 @@
+320x640: client=320 worstScrollW=320 over=0 pageScrolls=true
+390x844: client=390 worstScrollW=390 over=0 pageScrolls=true
+430x932: client=430 worstScrollW=430 over=0 pageScrolls=true
+768x1024: client=768 worstScrollW=768 over=0 pageScrolls=true
+1024x768: client=1024 worstScrollW=1024 over=0 pageScrolls=true
+1280x800: client=1280 worstScrollW=1280 over=0 pageScrolls=true
+1440x900: client=1440 worstScrollW=1440 over=0 pageScrolls=true
+hype persist: start=000 after3=038 counter=3 | reload=038 counter=3 OK
+hype clamp: 100 celebration=1
+celebration closes on Escape: OK
+hype reset -> 000
+quiz data-correct nodes: 0
+quiz ranks: 1 / 5 -> Fresh off the plane. Enjoy the sun, avoi | 0 / 5 -> Fresh off the plane. Enjoy the sun, avoi
+focusable controls: 42
+runtime errors: none
+reduced-motion marquee animation: none
+no-webgl: fallbackNodes=0 canvases=0 h1="GRAND THEFT AUTO VI. GTA VI — The Leonid"

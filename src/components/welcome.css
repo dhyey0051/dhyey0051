@@ -1,0 +1,582 @@
+/* ==========================================================================
+   SECTION 01 — WELCOME TO LEONIDA & WORLD EXPLORER
+   ========================================================================== */
+
+.welcome {
+  background: var(--black);
+}
+
+.welcome__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+@media (min-width: 980px) {
+  .welcome__grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 3.5vw, 3.25rem);
+  }
+}
+
+/* ─── Map column ────────────────────────────────────────────────────────── */
+
+.welcome__map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.welcome__map {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--g-950);
+}
+
+.welcome__map-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 3;
+  max-width: calc(100% - 1rem);
+}
+
+.welcome__map-badge-index {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.welcome__map-bar {
+  position: absolute;
+  left: 12px;
+  right: 58px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.welcome__map-hint {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+}
+
+.welcome__reset-btn {
+  pointer-events: auto;
+  padding: 0.38rem 0.62rem;
+  background: rgba(7, 17, 23, 0.86);
+  border: 1px solid var(--line-strong);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.welcome__reset-btn:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.welcome__map .map-canvas {
+  border: 0;
+}
+
+/* ─── Location tabs ─────────────────────────────────────────────────────── */
+
+.welcome__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 560px) {
+  .welcome__tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .welcome__tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.welcome__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.55rem;
+  background: var(--g-950);
+  color: var(--g-300);
+  text-align: left;
+  border-top: 2px solid transparent;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.welcome__tab-num {
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: var(--g-400);
+}
+
+.welcome__tab-name {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .welcome__tab:hover {
+    background: var(--g-800);
+    color: var(--cream);
+    border-top-color: var(--region-accent, var(--cream));
+  }
+}
+
+.welcome__tab.is-active {
+  background: var(--cream);
+  color: var(--black);
+  border-top-color: var(--region-accent, var(--sunset-amber));
+}
+
+.welcome__tab.is-active .welcome__tab-num {
+  color: var(--g-600);
+}
+
+/* ─── Dossier ───────────────────────────────────────────────────────────── */
+
+.welcome__dossier {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+.welcome__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  background: var(--g-900);
+  border-left: 3px solid var(--region-accent, var(--cream));
+  animation: panelIn 420ms var(--ease-out);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.welcome__panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.welcome__region-chip {
+  border-color: var(--region-accent, var(--line-strong));
+  color: var(--cream);
+}
+
+.welcome__panel-mark {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--g-300);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.welcome__panel-name {
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  line-height: 0.94;
+  color: var(--cream);
+}
+
+.welcome__panel-blurb {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.welcome__panel-art {
+  margin-block: 0.25rem;
+}
+
+.welcome__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.welcome__facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.35rem;
+}
+
+.welcome__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--g-200);
+}
+
+.welcome__fact-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--region-accent, var(--cream));
+  border-radius: 50%;
+}
+
+.welcome__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.welcome__intro .h-sub {
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  color: var(--cream);
+}
+
+.welcome__disclaimer {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--g-300);
+  text-wrap: pretty;
+}
+
+/* ─── Visit Leonida Postcard Deck ───────────────────────────────────────── */
+
+.welcome__deck-section {
+  margin-top: clamp(2.5rem, 6vw, 4.25rem);
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.welcome__deck-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 900px) {
+  .welcome__deck-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.welcome__deck-lead {
+  margin-top: 0.35rem;
+  max-width: 58ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.welcome__deck-hint {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-300);
+  white-space: nowrap;
+}
+
+/* Mobile: horizontal scroll-snap carousel; Desktop: staggered postcard deck */
+.postcard-deck {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 0.75rem 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 980px) {
+  .postcard-deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+    padding-block: 0.5rem;
+  }
+}
+
+.postcard {
+  flex: 0 0 min(82vw, 19rem);
+  scroll-snap-align: start;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--region-accent, var(--line-strong));
+  transition:
+    transform 360ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    box-shadow 360ms var(--ease-out);
+}
+
+.postcard--focal {
+  border-color: var(--cream);
+  box-shadow: 6px 6px 0 0 rgba(255, 169, 72, 0.22);
+}
+
+@media (min-width: 980px) {
+  .postcard {
+    transform: rotate(var(--fan-tilt, 0deg));
+  }
+  .postcard--focal {
+    transform: rotate(0deg) scale(1.03);
+    z-index: 2;
+  }
+  /* Distinct regional motion signatures per FINAL_ART_DIRECTION.md §7 */
+  .postcard--wide:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
+  .postcard--split:hover {
+    transform: translate(4px, -5px) rotate(0deg);
+  }
+  .postcard--tall:hover {
+    transform: translateY(4px) rotate(0deg);
+  }
+  .postcard--grid:hover {
+    transform: rotate(0deg);
+  }
+  .postcard--centred:hover {
+    transform: translateY(-7px) rotate(0deg);
+  }
+  .postcard--offgrid:hover {
+    transform: rotate(-3deg) translateY(-3px);
+  }
+}
+
+.postcard.is-selected {
+  border-color: var(--region-accent, var(--cream));
+  background: var(--g-850);
+}
+
+.postcard__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  text-align: left;
+  color: inherit;
+}
+
+.postcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--g-300);
+}
+
+.postcard__state {
+  color: var(--region-accent, var(--cream));
+}
+
+.postcard__frame {
+  width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid var(--line-strong);
+  padding: 4px;
+}
+
+.postcard__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.postcard__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.postcard__name {
+  font-size: 1.35rem;
+  line-height: 0.95;
+  color: var(--cream);
+}
+
+.postcard__note {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+
+/* ─── Closing band ──────────────────────────────────────────────────────── */
+
+.welcome__closing {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 2px solid var(--line-strong);
+}
+
+@media (min-width: 900px) {
+  .welcome__closing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.welcome__closing-head .display {
+  font-size: clamp(2rem, 6.4vw, 4.25rem);
+  line-height: 0.86;
+  color: var(--cream);
+}
+
+.welcome__closing-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.welcome__palette-note {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.625rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--g-300);
+  text-transform: uppercase;
+}
+
+/* ─── Flat map fallback ─────────────────────────────────────────────────── */
+
+.flatmap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #071117;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .flatmap {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+.flatmap__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flatmap__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  z-index: 2;
+}
+
+.flatmap__pin-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--cream);
+  border: 1.5px solid var(--black);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--cream);
+  transition: all var(--t-fast) var(--ease-out);
+}
+
+.flatmap__pin-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: rgba(7, 17, 23, 0.72);
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+.flatmap__pin.is-active .flatmap__pin-dot {
+  width: 13px;
+  height: 13px;
+  background: var(--sunset-amber);
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px rgba(255, 169, 72, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome__panel,
+  .postcard {
+    animation: none;
+    transform: none !important;
+    transition: none;
+  }
+}

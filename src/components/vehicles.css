@@ -1,0 +1,448 @@
+/* ==========================================================================
+   SECTION 03 — VEHICLES, WILDLIFE & COVER MOSAIC
+   ========================================================================== */
+
+.vehicles {
+  background: var(--black);
+  border-top: 1px solid var(--line);
+}
+
+.vehicles__stage-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--g-950);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 980px) {
+  .vehicles__stage-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.25rem;
+  }
+}
+
+.vehicles__stage-viewer {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #08080e;
+  overflow: hidden;
+}
+
+.vehicle-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.vehicle-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.vehicle-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.vehicles__stage-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 17rem;
+  padding: 1.5rem;
+}
+
+.vehicles__stage-overlay {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  pointer-events: none;
+}
+
+.vehicles__stage-overlay .chip {
+  background: rgba(8, 8, 14, 0.85);
+  border-color: var(--sunset-amber);
+  color: var(--cream);
+  font-size: 0.5625rem;
+  white-space: normal;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.vehicles__stage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.vehicles__stage-sub {
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.vehicles__btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.vehicles__door-btn {
+  flex: 1 1 auto;
+}
+
+.vehicles__step-btn {
+  min-height: 3rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.6875rem;
+  color: var(--cream);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.vehicles__step-btn:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.vehicles__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.vehicles__preset-btn {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--g-200);
+  text-align: left;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+
+.vehicles__preset-btn.is-active {
+  background: var(--cream);
+  color: var(--black);
+  border-color: var(--cream);
+  font-weight: 700;
+}
+
+.vehicles__preset-note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.vehicles__ref-plate {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ─── Evidence note & vehicle grid ──────────────────────────────────────── */
+
+.vehicles__evidence {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--water-teal);
+  background: var(--g-950);
+  font-size: 0.625rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.vehicles__grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
+  .vehicles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .vehicles__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.vehicles__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+}
+
+.vehicles__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vehicles__card-tag {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--sunset-amber);
+}
+
+.vehicles__heli-btn {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.5rem;
+  color: var(--cream);
+}
+
+.vehicles__card-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.vehicles__card-media.is-rotor::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  width: 68px;
+  height: 2px;
+  background: rgba(255, 241, 220, 0.55);
+  transform-origin: center;
+  animation: rotorSpin 0.45s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotorSpin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+.vehicles__card-title {
+  font-size: 1.4rem;
+  line-height: 0.96;
+  color: var(--cream);
+}
+
+.vehicles__card-spec {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  color: var(--water-teal);
+}
+
+.vehicles__card-desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ─── Wildlife ──────────────────────────────────────────────────────────── */
+
+.wildlife {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.wildlife__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .wildlife__grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.wildlife__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  background: var(--g-950);
+  border: 1px solid var(--line);
+}
+
+.wildlife__card--feature {
+  border-color: var(--palm-green);
+}
+
+.wildlife__card.is-jaw-focus .art-plate__media img {
+  transform: scale(1.22);
+  filter: contrast(1.12);
+}
+
+.wildlife__media {
+  display: flex;
+  justify-content: center;
+}
+
+.wildlife__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wildlife__tag {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--palm-green);
+}
+
+.wildlife__title {
+  font-size: 1.45rem;
+  line-height: 0.95;
+  color: var(--cream);
+}
+
+.wildlife__fact {
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+.wildlife__jaw-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--palm-green);
+  font-size: 0.5625rem;
+  color: var(--cream);
+}
+
+.wildlife__jaw-btn:hover {
+  background: var(--palm-green);
+  color: var(--black);
+}
+
+.wildlife__hint {
+  font-size: 0.5625rem;
+  color: var(--ink-mute);
+}
+
+/* ─── Cover Mosaic ──────────────────────────────────────────────────────── */
+
+.mosaic {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mosaic__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .mosaic__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.mosaic__lead {
+  margin-top: 0.4rem;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.mosaic__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.85rem;
+  background: #14081d;
+  border: 1px solid rgba(204, 70, 160, 0.28);
+}
+
+@media (min-width: 900px) {
+  .mosaic__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.mosaic__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  background: rgba(6, 5, 10, 0.85);
+  border: 1px solid var(--line);
+}
+
+.mosaic__cell-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+
+.mosaic__cell--void {
+  border-style: dashed;
+  background: rgba(29, 0, 46, 0.45);
+}
+
+.mosaic__void-box {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  min-height: 7rem;
+  padding: 0.75rem;
+}
+
+.mosaic__void-label {
+  font-size: 1.15rem;
+  color: var(--cream);
+}
+
+.mosaic__void-sub {
+  font-size: 0.5rem;
+  color: var(--ink-mute);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicles__card-media.is-rotor::after {
+    animation: none;
+  }
+}

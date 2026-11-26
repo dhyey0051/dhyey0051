@@ -1,0 +1,122 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  color: var(--white);
+  padding: var(--gutter);
+  overflow: hidden;
+}
+
+.loader__inner {
+  width: min(100%, 46rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.loader__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--g-300);
+}
+
+.loader__line {
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.loader__bar {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.loader__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--white);
+  transform-origin: left center;
+  transition: transform 180ms linear;
+}
+
+.loader__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--g-300);
+  text-transform: uppercase;
+}
+
+.loader__pct {
+  color: var(--white);
+  font-size: 0.8125rem;
+}
+
+/* Exit: the whole screen swipes up and away. */
+.loader__wipe {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.loader--leaving {
+  animation: loaderOut 820ms var(--ease-drawer) forwards;
+}
+
+.loader--leaving .loader__inner {
+  animation: loaderInnerOut 420ms var(--ease-out) forwards;
+}
+
+@keyframes loaderOut {
+  0% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderInnerOut {
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader--leaving {
+    animation: loaderFade 200ms linear forwards;
+  }
+  .loader--leaving .loader__inner {
+    animation: none;
+  }
+  .loader__bar-fill {
+    transition: none;
+  }
+}
+
+@keyframes loaderFade {
+  to {
+    opacity: 0;
+  }
+}

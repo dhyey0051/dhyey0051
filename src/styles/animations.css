@@ -1,0 +1,86 @@
+/* ==========================================================================
+   SHARED ANIMATION UTILITIES
+   Keyframes and helper classes used across sections. Component CSS owns its own
+   local motion; this file holds only what is genuinely shared.
+   ========================================================================== */
+
+/* ─── Entrance helper for elements that fade up without the Reveal wrapper ── */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Animated divider that draws itself ─────────────────────────────────── */
+
+.draw-rule {
+  display: block;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out);
+}
+
+.draw-rule.is-in {
+  transform: scaleX(1);
+}
+
+/* ─── Slow shadow drift, used on select panels ──────────────────────────── */
+
+@keyframes shadowDrift {
+  0%,
+  100% {
+    box-shadow: 0 22px 60px -30px rgba(255, 255, 255, 0.14);
+  }
+  50% {
+    box-shadow: 0 26px 74px -26px rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* ─── Global reduced-motion backstop ──────────────────────────────────────
+   Components each handle their own reduced-motion variant; this catches any
+   keyframe-based loop that slipped through. It never hides content. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep opacity transitions legible rather than instant. */
+  .reveal,
+  .split .line-mask > span {
+    transition-duration: 180ms !important;
+  }
+}

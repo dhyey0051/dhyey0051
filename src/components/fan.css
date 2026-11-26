@@ -1,0 +1,265 @@
+/* ==========================================================================
+   SECTION 08 — MY LEONIDA (FAN CORNER)
+   ========================================================================== */
+
+.fan {
+  background: var(--black);
+  border-top: 1px solid var(--line);
+}
+
+.fan__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .fan__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+.fan__cards {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.fan__cards li {
+  border-bottom: 1px solid var(--line);
+}
+
+.fan__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-areas:
+    "num title"
+    "num body";
+  column-gap: 0.9rem;
+  padding-block: clamp(1rem, 2.4vw, 1.5rem);
+  transition: background-color 260ms var(--ease-out), padding-left 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fan__card:hover {
+    background: rgba(255, 241, 220, 0.03);
+    padding-left: 0.65rem;
+  }
+  .fan__card:hover .fan__card-rule {
+    transform: scaleX(1);
+  }
+}
+
+.fan__card-num {
+  grid-area: num;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 241, 220, 0.5);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.fan__card:hover .fan__card-num {
+  -webkit-text-stroke-color: var(--sunset-amber);
+}
+
+.fan__card-title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  margin-bottom: 0.35rem;
+}
+
+.fan__card-body {
+  grid-area: body;
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  max-width: 48ch;
+}
+
+.fan__card-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--sunset-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 380ms var(--ease-out);
+}
+
+/* ─── Personal note + Postcard prop ─────────────────────────────────────── */
+
+.fan__note {
+  position: relative;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--cream), var(--sunset-coral), var(--sunset-blue));
+}
+
+.fan__note-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3.4vw, 2.25rem);
+  background: var(--black);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.fan__note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fan__stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.32rem 0.5rem;
+  border: 1.5px solid var(--sunset-amber);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sunset-amber);
+  transform: rotate(-3deg);
+}
+
+.fan__postcard-prop {
+  align-self: flex-start;
+  transform: rotate(-2deg);
+  animation: postcardFloat 7s var(--ease-in-out) infinite;
+}
+
+@keyframes postcardFloat {
+  0%, 100% { transform: rotate(-2deg) translateY(0px); }
+  50% { transform: rotate(-0.5deg) translateY(-4px); }
+}
+
+.fan__note-body {
+  display: block;
+  font-size: clamp(1.0625rem, 2vw, 1.35rem);
+  line-height: 1.46;
+  color: var(--cream);
+  text-wrap: pretty;
+  max-width: 36ch;
+}
+
+.fan__signature {
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-300);
+}
+
+/* ─── Local browser note composer ───────────────────────────────────────── */
+
+.fan__composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.fan__composer-label {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--g-300);
+}
+
+.fan__composer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (min-width: 560px) {
+  .fan__composer-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.fan__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--g-900);
+  border: 1px solid var(--line-strong);
+  color: var(--cream);
+  font-size: 0.875rem;
+}
+
+.fan__input::placeholder {
+  color: var(--g-400);
+}
+
+.fan__save-btn {
+  min-height: 2.875rem;
+  white-space: nowrap;
+}
+
+.fan__composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.25rem;
+}
+
+.fan__reset-btn {
+  font-size: 0.5625rem;
+  color: var(--sunset-amber);
+  text-decoration: underline;
+}
+
+.fan__status {
+  font-size: 0.5625rem;
+  color: var(--water-teal);
+}
+
+.fan__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.fan__note .chip {
+  border-color: var(--line);
+  color: var(--g-200);
+  font-size: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan__card,
+  .fan__card-rule,
+  .fan__card-num,
+  .fan__postcard-prop {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,143 @@
+﻿{
+ "base": 404,
+ "divs": [
+  {
+   "tag": "DIV",
+   "cls": "vignette",
+   "pos": "fixed",
+   "w": 390,
+   "scrollW": 390,
+   "ox": "visible"
+  },
+  {
+   "tag": "DIV",
+   "cls": "grain",
+   "pos": "fixed",
+   "w": 780,
+   "scrollW": 780,
+   "ox": "visible"
+  },
+  {
+   "tag": "DIV",
+   "cls": "progress-rail",
+   "pos": "fixed",
+   "w": 390,
+   "scrollW": 390,
+   "ox": "visible"
+  },
+  {
+   "tag": "A",
+   "cls": "skip-link",
+   "pos": "fixed",
+   "w": 167,
+   "scrollW": 167,
+   "ox": "visible"
+  },
+  {
+   "tag": "HEADER",
+   "cls": "nav",
+   "pos": "fixed",
+   "w": 390,
+   "scrollW": 390,
+   "ox": "visible"
+  },
+  {
+   "tag": "DIV",
+   "cls": "nav-index",
+   "pos": "fixed",
+   "w": 390,
+   "scrollW": 390,
+   "ox": "auto"
+  },
+  {
+   "tag": "MAIN",
+   "cls": "(none)",
+   "pos": "static",
+   "w": 390,
+   "scrollW": 404,
+   "ox": "visible"
+  },
+  {
+   "tag": "FOOTER",
+   "cls": "footer",
+   "pos": "relative",
+   "w": 390,
+   "scrollW": 390,
+   "ox": "hidden"
+  }
+ ],
+ "timelineHits": [],
+ "tlScrollW": 404,
+ "tlChildren": [
+  {
+   "tag": "DIV",
+   "cls": "wrap",
+   "l": 0,
+   "r": 390,
+   "sw": 404
+  },
+  {
+   "tag": "DIV",
+   "cls": "reveal reveal--left masthead__aside",
+   "l": -14,
+   "r": 308,
+   "sw": 322
+  },
+  {
+   "tag": "P",
+   "cls": "(none)",
+   "l": -14,
+   "r": 308,
+   "sw": 322
+  },
+  {
+   "tag": "DIV",
+   "cls": "timeline__legend",
+   "l": -14,
+   "r": 308,
+   "sw": 322
+  },
+  {
+   "tag": "SPAN",
+   "cls": "timeline__legend-item",
+   "l": -14,
+   "r": 49,
+   "sw": 63
+  },
+  {
+   "tag": "SPAN",
+   "cls": "timeline__legend-dot timeline__legend-dot--s",
+   "l": -14,
+   "r": -7,
+   "sw": 5
+  },
+  {
+   "tag": "DIV",
+   "cls": "reveal reveal--right tl-row__card-wrap",
+   "l": 102,
+   "r": 404,
+   "sw": 302
+  },
+  {
+   "tag": "ARTICLE",
+   "cls": "tl-row__card",
+   "l": 102,
+   "r": 404,
+   "sw": 300
+  },
+  {
+   "tag": "DIV",
+   "cls": "reveal reveal--right tl-row__card-wrap",
+   "l": 102,
+   "r": 404,
+   "sw": 302
+  },
+  {
+   "tag": "ARTICLE",
+   "cls": "tl-row__card",
+   "l": 102,
+   "r": 404,
+   "sw": 300
+  }
+ ]
+}

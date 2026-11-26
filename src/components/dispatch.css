@@ -1,0 +1,307 @@
+/* ==========================================================================
+   SECTION 05 — THE LEONIDA DISPATCH
+   ========================================================================== */
+
+.dispatch {
+  background: var(--g-950);
+  border-top: 1px solid var(--line);
+}
+
+.dispatch__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 740px) {
+  .dispatch__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .dispatch__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.dispatch__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  background: var(--g-900);
+  border: 1px solid var(--line);
+  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dispatch__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+  }
+}
+
+.dispatch__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dispatch__cat {
+  color: var(--sunset-amber);
+}
+
+.dispatch__readtime {
+  color: var(--ink-mute);
+}
+
+.dispatch__card-media {
+  display: flex;
+  justify-content: center;
+}
+
+.dispatch__card-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  line-height: 1.06;
+  color: var(--cream);
+}
+
+.dispatch__card-standfirst {
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.dispatch__card-foot {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dispatch__date {
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+
+.dispatch__read-btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* ─── Reader Modal ──────────────────────────────────────────────────────── */
+
+.dispatch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: rgba(5, 5, 9, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.dispatch-modal__panel {
+  width: min(100%, 52rem);
+  max-height: 90svh;
+  overflow-y: auto;
+  background: var(--g-950);
+  border: 1px solid var(--line-strong);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dispatch-modal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dispatch-modal__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--sunset-amber);
+  text-transform: uppercase;
+}
+
+.dispatch-modal__meta span:last-child {
+  color: var(--ink-mute);
+}
+
+.dispatch-modal__close {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+}
+
+.dispatch-modal__close:hover {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.dispatch-modal__article {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dispatch-modal__title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.04;
+  color: var(--cream);
+}
+
+.dispatch-modal__standfirst {
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.dispatch-modal__lead-figure,
+.dispatch-modal__inline-fig {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.dispatch-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-faint);
+}
+
+.dispatch-modal__sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.dispatch-tag {
+  padding: 0.18rem 0.45rem;
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  border: 1px solid var(--line-strong);
+}
+
+.dispatch-tag--confirmed {
+  color: var(--water-teal);
+  border-color: var(--water-teal);
+}
+
+.dispatch-tag--press {
+  color: var(--sunset-amber);
+  border-color: var(--sunset-amber);
+}
+
+.dispatch-tag--analysis {
+  color: var(--sunset-coral);
+  border-color: var(--sunset-coral);
+}
+
+.dispatch-modal__h4 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.dispatch-modal__p {
+  max-width: 64ch;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.dispatch-modal__quote {
+  padding: 0.9rem 1.25rem;
+  border-left: 2px solid var(--sunset-amber);
+  background: var(--g-900);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--cream);
+  max-width: 58ch;
+}
+
+.dispatch-modal__sources {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dispatch-modal__sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dispatch-modal__sources a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--g-900);
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+
+.dispatch-modal__sources a:hover {
+  border-color: var(--cream);
+}
+
+.dispatch-modal__src-outlet {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--sunset-amber);
+  text-transform: uppercase;
+}
+
+.dispatch-modal__src-title {
+  flex: 1 1 16rem;
+  font-size: 0.875rem;
+  color: var(--cream);
+}
+
+.dispatch-modal__src-date {
+  font-size: 0.5625rem;
+  color: var(--ink-mute);
+}
+
+.dispatch-modal__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}

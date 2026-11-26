@@ -1,0 +1,129 @@
+/* ==========================================================================
+   SECTION 02 — CHARACTERS (DUO + TRIPTYCH)
+   ========================================================================== */
+
+.duo {
+  position: relative;
+  background: var(--black);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.duo__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.duo__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2.6vw, 1.75rem);
+}
+
+.duo__cell {
+  display: flex;
+  min-width: 0;
+}
+
+.duo__cell > .cc {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 860px) {
+  .duo__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+}
+
+/* ─── Triptych ──────────────────────────────────────────────────────────── */
+
+.duo__triptych {
+  margin-top: clamp(2rem, 4.5vw, 3.25rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.duo__triptych-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.duo__triptych-lead {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.duo__triptych-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 780px) {
+  .duo__triptych-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.duo__triptych-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.duo__triptych-reg {
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: var(--sunset-coral);
+  text-transform: uppercase;
+}
+
+.duo__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 700px) {
+  .duo__foot {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.duo__disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--g-300);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.duo__hint {
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-400);
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .duo__hint {
+    display: none;
+  }
+}
